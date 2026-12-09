@@ -32,11 +32,13 @@ export function AdminPreview({content,onClose}:{content:ReactNode;onClose:()=>vo
   return <dialog className="preview-dialog" aria-labelledby="preview-title" ref={dialog} onClose={onClose}>
     <div className="preview-tools">
       <h2 id="preview-title">Prévisualisation</h2>
-      <div className="preview-sizes" role="group" aria-label="Format de prévisualisation">
-        <button type="button" aria-label="Mobile" title="Mobile" aria-pressed={mobile} onClick={()=>setMobile(true)}><IconDeviceMobile size={20} aria-hidden="true"/></button>
-        <button type="button" aria-label="Ordinateur" title="Ordinateur" aria-pressed={!mobile} onClick={()=>setMobile(false)}><IconDeviceDesktop size={20} aria-hidden="true"/></button>
+      <div className="preview-actions">
+        <div className="preview-sizes" role="group" aria-label="Format de prévisualisation">
+          <button type="button" aria-label="Mobile" title="Mobile" aria-pressed={mobile} onClick={()=>setMobile(true)}><IconDeviceMobile size={20} aria-hidden="true"/></button>
+          <button type="button" aria-label="Ordinateur" title="Ordinateur" aria-pressed={!mobile} onClick={()=>setMobile(false)}><IconDeviceDesktop size={20} aria-hidden="true"/></button>
+        </div>
+        <button type="button" className="preview-close" aria-label="Revenir à l’éditeur" onClick={()=>dialog.current?.close()}><IconX size={20}/></button>
       </div>
-      <button type="button" className="preview-close" aria-label="Revenir à l’éditeur" onClick={()=>dialog.current?.close()}><IconX size={20}/></button>
     </div>
     <div className="preview-stage" ref={stage}>
       <div style={{width:width*scale,height:space.height}}>

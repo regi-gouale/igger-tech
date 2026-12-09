@@ -212,13 +212,13 @@ footer > a[href^="mailto:"] { margin-left: auto; color: var(--cobalt); }
 .cms-login { max-width: 620px; }
 .published-links { padding-block: 20px; color: var(--cobalt); text-decoration: underline; }
 
-.editor-actions,.preview-tools,.preview-sizes {display:flex;align-items:center;gap:8px}
+.editor-actions,.preview-tools,.preview-actions,.preview-sizes {display:flex;align-items:center;gap:8px}
 .editor-actions {flex-wrap:wrap}
 .preview-dialog {padding:0;width:min(1440px,96vw);max-width:100%;height:94dvh;max-height:100%;border:1px solid var(--rule);border-radius:16px;background:var(--paper);color:var(--ink)}
 .preview-dialog[open] {display:flex;flex-direction:column}
 .preview-dialog::backdrop {background:rgb(8 19 34 / .65)}
-.preview-tools {padding:10px 16px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
-.preview-tools h2 {margin:0 auto 0 0;font-size:20px;letter-spacing:-.04em}
+.preview-tools {padding:10px 16px;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.preview-tools h2 {margin:0;font-size:20px;letter-spacing:-.04em}
 .preview-sizes {gap:2px;border:1px solid var(--rule);border-radius:28px;padding:2px}
 .preview-tools button {border:0;border-radius:24px;min-height:44px;background:transparent;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-size:14px}
 .preview-sizes [aria-pressed=true] {background:var(--cobalt);color:var(--on-cobalt)}
@@ -227,9 +227,8 @@ footer > a[href^="mailto:"] { margin-left: auto; color: var(--cobalt); }
 @media(max-width:600px){
   .preview-dialog {width:100%;height:100dvh;border:0;border-radius:0}
   .preview-tools h2 {font-size:18px}
-  .preview-close {order:1}
-  .preview-sizes {order:2}
-  .preview-tools {justify-content:space-between}
+  .preview-tools {padding-inline:12px}
+  .preview-actions {margin-inline-start:auto}
   .preview-stage {padding:0}
 }
 .expertise-editor { scroll-margin-top: 85px; }
@@ -249,7 +248,7 @@ footer > a[href^="mailto:"] { margin-left: auto; color: var(--cobalt); }
 .content-editor > .textlink { min-height: 44px; }
 .content-editor h1 { margin: 4px 0 0; font-size: clamp(30px, 4vw, 44px); font-weight: 750; line-height: 1.12; letter-spacing: -.035em; }
 .content-editor .cms-form { margin-top: 24px; gap: 20px; }
-.content-editor h2 { margin: 8px 0 14px; font-size: 23px; }
+.content-editor .cms-form h2 { margin: 8px 0 14px; font-size: 23px; }
 .content-editor .cms-section { border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 12px 0; }
 .content-editor .cms-section legend { padding: 0 10px 0 0; color: var(--body); font-size: 14px; }
 .content-editor .cms-form :is(textarea,input,select) { min-width: 0; font-weight: 400; }
