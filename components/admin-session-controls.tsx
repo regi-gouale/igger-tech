@@ -1,10 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
 
 export function LoginForm(){
+  const [ready,setReady]=useState(false);
+  useEffect(()=>setReady(true),[]);
   const [error,setError]=useState(""), [busy,setBusy]=useState(false);
-  return <form className="cms-form" onSubmit={async e=>{
+  return <form method="post" className="cms-form" onSubmit={async e=>{
     e.preventDefault();const data=new FormData(e.currentTarget);setError("");setBusy(true);
     try {
       const response=await fetch("/api/auth/sign-in/email",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:data.get("email"),password:data.get("password")})});
@@ -16,7 +18,7 @@ export function LoginForm(){
     <label>Adresse e-mail<input name="email" type="email" autoComplete="username" required/></label>
     <label>Mot de passe<input name="password" type="password" autoComplete="current-password" required/></label>
     {error && <p role="alert" className="field-error">{error}</p>}
-    <Button type="submit" disabled={busy}>{busy?"Connexion…":"Se connecter"}</Button>
+    <Button type="submit" disabled={!ready || busy}>{busy?"Connexion…":"Se connecter"}</Button>
   </form>;
 }
 export function Logout(){

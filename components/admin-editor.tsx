@@ -27,7 +27,7 @@ export function Editor({item,kind,categories,expertises}:{item?:Entry;expertises
   return <section className="wrap inner cms cms-editor">
     <Link href="/admin" className="textlink"><IconArrowLeft size={16}/> Administration</Link>
     <h1>{settings?"Réglages du site":item?"Modifier "+(kind==="article"?"l’article":"la page"):kind==="article"?"Nouvel article":"Nouvelle page"}</h1>
-    <form className="cms-form" onSubmit={async e=>{
+    <form method="post" className="cms-form" onSubmit={async e=>{
       e.preventDefault();if(uploads)return;setError("");setBusy(true);
       try {const result=await saveContent(new FormData(e.currentTarget));if(result.error)setError(result.error);
         else {window.location.assign("/admin?saved=1");return;}}

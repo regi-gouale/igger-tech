@@ -9,6 +9,8 @@ import { Button } from "./ui/button";
 const contactFields = contact.omit({ id: true });
 
 export function ContactForm({email}:{email:string}) {
+  const [ready,setReady]=useState(false);
+  useEffect(()=>setReady(true),[]);
   const requestId = useRef("");
   const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -76,7 +78,7 @@ export function ContactForm({email}:{email:string}) {
   }
 
   return (
-    <form noValidate ref={formRef} className="contact-form" aria-label="Formulaire de contact" onSubmit={submit}>
+    <form method="post" noValidate ref={formRef} className="contact-form" aria-label="Formulaire de contact" onSubmit={submit}>
       <p className="contact-requirements">Les trois champs sont obligatoires.</p>
       <label htmlFor="contact-name">Votre nom</label>
       <input id="contact-name" name="name" {...fieldProps("name")} readOnly={pending} autoComplete="name" required maxLength={120} />
@@ -87,7 +89,7 @@ export function ContactForm({email}:{email:string}) {
       <label htmlFor="contact-message">Votre message</label>
       <textarea id="contact-message" name="message" {...fieldProps("message")} readOnly={pending} rows={5} required maxLength={5000} />
       {fieldError("message")}
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" disabled={!ready || pending}>
         {pending ? "Enregistrement en cours…" : "Envoyer mon message"} <IconArrowUpRight size={18} />
       </Button>
       <p className="contact-feedback" role="status">{feedback}</p>
