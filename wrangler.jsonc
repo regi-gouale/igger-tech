@@ -1,0 +1,8 @@
+{
+  "name": "igger-tech-api",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "d1_databases": [{"binding":"DB","database_name":"igger-tech-site","database_id":"48aded8c-acd1-4cc1-bd90-9bcfd4243dc9"}]
+}

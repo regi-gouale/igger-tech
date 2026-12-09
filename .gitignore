@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.data/
+.env*
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+.wrangler/
+/*.png
+/apercus-*/
+/captures-*/

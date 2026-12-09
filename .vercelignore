@@ -1,0 +1,13 @@
+.data
+.git
+.github
+.wrangler
+.env*
+*.png
+!public/*.png
+apercus-*
+captures-*
+node_modules
+.next
+worker
+migrations

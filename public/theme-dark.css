@@ -1,0 +1,28 @@
+html:root {
+  color-scheme: dark;
+  --paper: #101923;
+  --ink: #f3f1e9;
+  --body: #bfccda;
+  --cobalt: #9fbaff;
+  --cobalt-hover: #bdd0ff;
+  --on-cobalt: #102447;
+  --mist: #1c2b3c;
+  --rule: #46596c;
+  --field: #121e2c;
+  --error: #ffb6ab;
+  --error-rule: #ef9b91;
+  --banner: #233952;
+  --on-banner: var(--ink);
+}
+
+html .instrument { background: #182637; }
+html .terminal {
+  filter: brightness(.83);
+  mask-image: radial-gradient(ellipse at center, black 44%, transparent 76%);
+}
+html .instrument figcaption, html .instrument .scroll {
+  color: var(--ink);
+  background-color: var(--paper);
+}
+html .instrument figcaption { padding-inline: 12px; border-radius: 12px; }
+html .instrument .scroll:hover { background-color: var(--mist); }

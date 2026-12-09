@@ -1,0 +1,24 @@
+name: Publication IGGER
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency: igger-tech-production
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npm run build
+      - name: Vérifier la version de l’API avant de livrer le frontend
+        run: |
+          curl -fsS https://igger-tech-api.regi-gouale.workers.dev/health | jq -e --arg sha "$GITHUB_SHA" '.release == $sha'
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          git push origin "$GITHUB_SHA:refs/heads/production"
