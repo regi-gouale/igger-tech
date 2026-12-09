@@ -22,7 +22,7 @@ export async function saveContact(input: unknown) {
       return {ok:false as const,field:null,message:"Cette demande a changé. Rechargez la page pour en envoyer une nouvelle."};
     if (!saved.usesend_id) {
       try {
-        const receipt=await sendContactMail(parsed.data);
+        const receipt=await sendContactMail({id,name,email,message});
         await query("UPDATE messages SET usesend_id=? WHERE id=?",receipt,id);
       } catch (error) {
         console.error("Envoi contact IGGER",id,error instanceof Error ? error.message : "erreur");
