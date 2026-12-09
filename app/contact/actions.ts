@@ -1,5 +1,6 @@
 "use server";
 
+import { sendContactMail } from "../../lib/contact-mail";
 import {hosted,query} from "../../lib/hosted-db.mjs";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
@@ -16,7 +17,19 @@ export async function saveContact(input: unknown) {
   const { id, name, email, message } = parsed.data;
   if (hosted) {
     await query("INSERT INTO messages(id,name,email,message) VALUES (?,?,?,?) ON CONFLICT(id) DO NOTHING",id,name,email,message);
-    return {ok:true as const,message:"Merci, votre message a bien été enregistré."};
+    const {results:[saved]}=await query("SELECT name,email,message,usesend_id FROM messages WHERE id=?",id);
+    if (saved.name!==name || saved.email!==email || saved.message!==message)
+      return {ok:false as const,field:null,message:"Cette demande a changé. Rechargez la page pour en envoyer une nouvelle."};
+    if (!saved.usesend_id) {
+      try {
+        const receipt=await sendContactMail(parsed.data);
+        await query("UPDATE messages SET usesend_id=? WHERE id=?",receipt,id);
+      } catch (error) {
+        console.error("Envoi contact IGGER",id,error instanceof Error ? error.message : "erreur");
+        return {ok:false as const,field:null,message:"Votre demande est enregistrée, mais l’envoi de l’e-mail n’a pas pu être confirmé. Réessayez ou écrivez à contact@igger.dev."};
+      }
+    }
+    return {ok:true as const,message:"Merci, votre demande a été transmise à IGGER."};
   }
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(path.join(dir, "contact.sqlite"));

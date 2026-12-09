@@ -28,6 +28,7 @@ export function ContactForm({email}:{email:string}) {
       "aria-invalid": invalid || undefined,
       "aria-describedby": invalid ? "contact-error-" + name : undefined,
       onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        requestId.current = "";
         if (invalid && contact.shape[name].safeParse(event.currentTarget.value).success) {
           setProblem(null);
         }
