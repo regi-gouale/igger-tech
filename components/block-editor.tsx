@@ -33,7 +33,7 @@ export function BlockEditor({initial,loading}:{initial:Block[];loading:(delta:nu
   function move(i:number,by:number) {
     const next=[...blocks];[next[i],next[i+by]]=[next[i+by],next[i]];setBlocks(next);
   }
-  return <section className="cms-blocks"><h2>Éléments de contenu</h2>
+  return <section className="cms-blocks"><h2>Contenu</h2>
     {blocks.map((b,i)=>{
       const type=b.type??"section",photo=type==="photo";
       return <fieldset className="cms-section" key={b.id}><legend>{i+1}. {blockLabels[type]}</legend>
@@ -44,14 +44,14 @@ export function BlockEditor({initial,loading}:{initial:Block[];loading:(delta:nu
         <div className="editor-actions">
           <button type="button" aria-label={"Monter l’élément "+(i+1)} title="Monter" className="pill outline reorder-button" disabled={!i} onClick={()=>move(i,-1)}><IconArrowUp size={18} aria-hidden="true"/></button>
           <button type="button" aria-label={"Descendre l’élément "+(i+1)} title="Descendre" className="pill outline reorder-button" disabled={i===blocks.length-1} onClick={()=>move(i,1)}><IconArrowDown size={18} aria-hidden="true"/></button>
-          <button type="button" className="textlink cms-subtle" onClick={()=>setBlocks(blocks.filter(v=>v.id!==b.id))}>Retirer cet élément</button>
+          <button type="button" className="textlink cms-subtle" onClick={()=>setBlocks(blocks.filter(v=>v.id!==b.id))}>Retirer</button>
         </div>
       </fieldset>;
     })}
-    <div className="editor-actions">{(Object.keys(icons) as BlockType[]).map(type=>{
+    <div className="editor-actions block-add"><span>Ajouter</span>{(Object.keys(icons) as BlockType[]).map(type=>{
       const Icon=icons[type];
       return <button type="button" key={type} className="pill outline" onClick={()=>setBlocks([...blocks,{id:crypto.randomUUID(),type,heading:"",text:""}])}>
-        <Icon size={18}/>Ajouter une {blockLabels[type].toLowerCase()}
+        <Icon size={18} aria-hidden="true"/><span className="visually-hidden">Ajouter une </span>{blockLabels[type].toLowerCase()}
       </button>;
     })}</div>
   </section>;
