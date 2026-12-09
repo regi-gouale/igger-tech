@@ -1,5 +1,6 @@
 import "server-only";
 import {hosted,query} from "./hosted-db.mjs";
+import { sendAdminReset } from "./contact-mail";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { makeAuth, openAuthDatabase } from "./admin-auth.mjs";
@@ -7,7 +8,7 @@ import { makeAuth, openAuthDatabase } from "./admin-auth.mjs";
 let instance: ReturnType<typeof setup>;
 async function setup() {
   const db = openAuthDatabase();
-  const auth = await makeAuth(db);
+  const auth = await makeAuth(db, false, sendAdminReset);
   return { auth, db };
 }
 export function adminAuth() {
