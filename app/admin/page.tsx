@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {IconArrowUpRight,IconPlus} from "@tabler/icons-react";
+import {IconArrowUpRight,IconCheck,IconPlus} from "@tabler/icons-react";
 import {entries} from "../../lib/cms";
 import {requireAdmin} from "../../lib/admin-session";
 import {Logout} from "../../components/admin-session-controls";
@@ -7,9 +7,10 @@ import {Logout} from "../../components/admin-session-controls";
 export default async function Dashboard({searchParams}:{searchParams:Promise<{saved?:string}>}) {
   await requireAdmin();
   const all=(await entries(true));
-  return <section className="wrap inner cms">
-    <div className="cms-heading"><h1>Administration</h1><Logout/></div>
-    {(await searchParams).saved==="1" && <p role="status" className="cms-notice">Modifications enregistrées.</p>}
+  return <section className="wrap inner cms cms-dashboard">
+    <div className="cms-heading"><div><h1>Administration</h1>
+    {(await searchParams).saved==="1" && <p role="status" className="cms-notice"><IconCheck size={16} aria-hidden="true"/>Modifications enregistrées</p>}
+    </div><Logout/></div>
     {(["article","page","settings"] as const).map(kind=><section className="cms-group" key={kind}>
       <div className="cms-heading"><h2>{{article:"Articles",page:"Pages",settings:"Site"}[kind]}</h2>
       {kind!=="settings" && <Link className="pill primary" href={"/admin/edition?new="+kind}><IconPlus size={16}/>{kind==="article"?"Nouvel article":"Nouvelle page"}</Link>}</div>

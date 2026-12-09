@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { IconLogout } from "@tabler/icons-react";
 import { Button } from "./ui/button";
 
 export function LoginForm(){
@@ -23,8 +24,8 @@ export function LoginForm(){
 }
 export function Logout(){
   const [error,setError]=useState(false);
-  return <><button className="pill outline" onClick={async()=>{
+  return <><button className="cms-logout" aria-label="Se déconnecter" title="Se déconnecter" onClick={async()=>{
     try {const response=await fetch("/api/auth/sign-out",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});if(response.ok){window.location.assign("/admin/connexion");return;}}catch{}
     setError(true);
-  }}>Se déconnecter</button>{error && <span role="alert">Déconnexion impossible. Réessayez.</span>}</>;
+  }}><IconLogout size={18} aria-hidden="true"/><span>Se déconnecter</span></button>{error && <span role="alert">Déconnexion impossible. Réessayez.</span>}</>;
 }
