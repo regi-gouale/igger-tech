@@ -83,5 +83,5 @@ export async function reserve(start: number, name: string, email: string) {
     start: new Date(start).toISOString().slice(0,19), timeZone: "Etc/UTC", duration: "PT30M", freeBusyStatus: "busy" };
   const saved = await call("CalendarEvent/set", { ifInState: state, create: { booking: event } });
   if (!saved.created?.booking?.id) throw Error("Réservation non confirmée");
-  return true;
+  return event.uid;
 }

@@ -47,3 +47,9 @@ export function passwordResetHtml(url:string) {
     `<p style="${paragraph}">Vous avez demandé à changer votre mot de passe pour accéder à l’administration IGGER.</p><p style="${paragraph}">Ce lien est valable <strong>30 minutes</strong> et utilisable une seule fois.</p>${action}`,
     "Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail.");
 }
+
+export function bookingHtml(date: string) {
+  return layout("Rendez-vous confirmé",
+    `<p style="${paragraph}">Votre rendez-vous avec IGGER est réservé.</p><p style="${paragraph}"><strong>${escapeHtml(date)}</strong><br>Heure de Paris · 30 minutes</p><p style="${paragraph}">Ouvrez le fichier <strong>rendez-vous-igger.ics</strong> joint pour ajouter ce rendez-vous à votre agenda.</p>`,
+    "Pour toute question, répondez directement à cet e-mail.");
+}
