@@ -9,7 +9,7 @@ import {expertiseFields} from "../../lib/expertises";
 import { documentSchema } from "../../lib/cms-model";
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(100);
-const reserved = new Set(["admin","api","articles","services","contact","a-propos","favicon","public","_next"]);
+const reserved = new Set(["rendez-vous","admin","api","articles","services","contact","a-propos","favicon","public","_next"]);
 export async function saveContent(form:FormData) {
   await requireAdmin();
   const original=String(form.get("original")??"");

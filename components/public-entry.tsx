@@ -2,7 +2,7 @@ import {expertiseOrder} from "../lib/expertises";
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { IconArrowDown,IconArrowUpRight,IconArrowLeft,IconMapPin,IconMail } from "@tabler/icons-react";
+import { IconArrowDown,IconArrowUpRight,IconArrowLeft,IconMapPin,IconMail,IconCalendar } from "@tabler/icons-react";
 import { entry,entries } from "../lib/cms";
 import type { Entry } from "../lib/cms-model";
 import { Lines,Sections } from "./editorial";
@@ -39,15 +39,17 @@ async function ArticlesPage({page}:{page:Entry}) {
 return <section className="wrap inner"><h1><Lines text={page.title}/></h1>{page.intro && <p className="intro">{page.intro}</p>}<Sections sections={page.sections}/><Suspense><ArticleList articles={(await entries()).filter(a=>a.kind==="article").map(({path,title,intro,category})=>({slug:path.slice(10),title,intro,category}))}/></Suspense></section>}
 
 async function Contact({page}:{page:Entry}) {
+  const {email} = (await entry("@site"))!.fields;
 return (
     <section className="wrap inner contact contact-layout">
       <div>
         <h1><Lines text={page.title}/></h1>
         {page.intro && <p className="intro">{page.intro}</p>}<Sections sections={page.sections}/><div className="contactrows">
-          <a href={"mailto:"+(await entry("@site"))!.fields.email}><IconMail aria-hidden="true" />{(await entry("@site"))!.fields.email}</a>
+          {process.env.STALWART_BOOKING_PASSWORD && <Link href="/rendez-vous"><IconCalendar aria-hidden="true"/>Prendre rendez-vous</Link>}
+          <a href={"mailto:"+email}><IconMail aria-hidden="true" />{email}</a>
         </div>
       </div>
-      <ContactForm email={(await entry("@site"))!.fields.email}/>
+      <ContactForm email={email}/>
     </section>
   );
 }
